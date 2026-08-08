@@ -1,0 +1,922 @@
+/* =========================================================================
+   WORKAFOLIO — LANDING "IMPULSO COMERCIAL"
+   Hoja de estilos principal
+   Estructura y animaciones inspiradas en el template Arsha (BootstrapMade),
+   adaptadas por completo a la identidad de marca de Work@folio.
+   Prefijo de clases propias: wf-
+   ========================================================================= */
+
+
+/* =========================================================================
+   BLOQUE 1 — VARIABLES DE MARCA (CSS Custom Properties)
+   Mismos tokens ya aprobados en el sitio informativo de Workafolio.
+   ========================================================================= */
+:root {
+  /* Colores de marca */
+  --wf-azul-rey: #1E3A8A;
+  --wf-azul-medio: #2563EB;
+  --wf-azul-marino: #0F1F35;
+  --wf-turquesa-oscuro: #0EA5A8;
+  --wf-turquesa-claro: #4FD1C5;
+
+  /* Neutros de apoyo */
+  --wf-blanco: #FFFFFF;
+  --wf-gris-claro: #F8FAFC;
+  --wf-gris-medio: #64748B;
+  --wf-gris-borde: #E2E8F0;
+
+  /* Tipografía */
+  --wf-font-titulos: 'Poppins', sans-serif;
+  --wf-font-cuerpo: 'Inter', sans-serif;
+
+  /* Espaciados de sección (ritmo heredado del patrón Arsha) */
+  --wf-padding-seccion-desktop: 100px;
+  --wf-padding-seccion-tablet: 70px;
+  --wf-padding-seccion-movil: 60px;
+
+  /* Sombras y bordes */
+  --wf-sombra-suave: 0 4px 20px rgba(15, 31, 53, 0.08);
+  --wf-sombra-card: 0 2px 12px rgba(15, 31, 53, 0.06);
+  --wf-radio-borde: 12px;
+  --wf-radio-borde-input: 8px;
+
+  /* Transiciones */
+  --wf-transicion: all 0.3s ease-in-out;
+}
+
+
+/* =========================================================================
+   BLOQUE 2 — RESET Y BASE
+   ========================================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--wf-font-cuerpo);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--wf-azul-marino);
+  background-color: var(--wf-blanco);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--wf-font-titulos);
+  font-weight: 700;
+  color: var(--wf-azul-marino);
+  line-height: 1.3;
+}
+
+p {
+  color: var(--wf-gris-medio);
+}
+
+a {
+  text-decoration: none;
+  transition: var(--wf-transicion);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Accesibilidad: estado de foco visible en toda la página */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--wf-turquesa-oscuro);
+  outline-offset: 2px;
+}
+
+/* Respeto a la preferencia de movimiento reducido del usuario */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================================================
+   BLOQUE 3 — UTILIDADES DE SECCIÓN
+   Alternancia de fondo blanco / gris claro (patrón "section-bg" de Arsha)
+   ========================================================================= */
+.wf-section {
+  padding: var(--wf-padding-seccion-desktop) 0;
+}
+
+.wf-section-bg {
+  background-color: var(--wf-gris-claro);
+}
+
+.wf-section-oscura {
+  background-color: var(--wf-azul-marino);
+  color: var(--wf-blanco);
+}
+
+.wf-section-oscura h2,
+.wf-section-oscura h3,
+.wf-section-oscura h4,
+.wf-section-oscura p {
+  color: var(--wf-blanco);
+}
+
+.wf-section-titulo {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px auto;
+}
+
+.wf-section-titulo h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+/* Línea decorativa bajo el título de sección — detalle heredado de Arsha */
+.wf-section-titulo h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background-color: var(--wf-turquesa-oscuro);
+  border-radius: 2px;
+}
+
+.wf-section-titulo p {
+  font-size: 1.05rem;
+}
+
+
+/* =========================================================================
+   BLOQUE 4 — BOTONES Y CTAs
+   ========================================================================= */
+.wf-btn-primario {
+  display: inline-block;
+  background-color: var(--wf-azul-medio);
+  color: var(--wf-blanco);
+  font-family: var(--wf-font-titulos);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--wf-transicion);
+  box-shadow: var(--wf-sombra-suave);
+}
+
+.wf-btn-primario:hover,
+.wf-btn-primario:focus-visible {
+  background-color: var(--wf-azul-rey);
+  color: var(--wf-blanco);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 58, 138, 0.25);
+}
+
+.wf-btn-secundario {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--wf-azul-medio);
+  font-family: var(--wf-font-titulos);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 15px 34px;
+  border: 2px solid var(--wf-azul-medio);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--wf-transicion);
+}
+
+.wf-btn-secundario:hover,
+.wf-btn-secundario:focus-visible {
+  background-color: var(--wf-azul-medio);
+  color: var(--wf-blanco);
+}
+
+.wf-micro-confianza {
+  font-size: 0.9rem;
+  color: var(--wf-gris-medio);
+  margin-top: 12px;
+}
+
+.wf-micro-confianza i {
+  color: var(--wf-turquesa-oscuro);
+  margin-right: 5px;
+}
+
+
+/* =========================================================================
+   BLOQUE 5 — HEADER / NAVEGACIÓN
+   Patrón sticky heredado de Arsha, colores propios de Workafolio.
+   ========================================================================= */
+.wf-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 997;
+  background-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 2px 15px rgba(15, 31, 53, 0.08);
+  transition: var(--wf-transicion);
+  padding: 14px 0;
+}
+
+.wf-logo {
+  font-family: var(--wf-font-titulos);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--wf-azul-marino);
+}
+
+.wf-logo span {
+  color: var(--wf-turquesa-oscuro);
+}
+
+.wf-nav-cta {
+  background-color: var(--wf-azul-medio);
+  color: var(--wf-blanco) !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-family: var(--wf-font-titulos);
+}
+
+.wf-nav-cta:hover {
+  background-color: var(--wf-azul-rey);
+}
+
+/* Botón hamburguesa (móvil) */
+.wf-mobile-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: var(--wf-azul-marino);
+  cursor: pointer;
+  z-index: 999;
+  position: relative;
+}
+
+@media (max-width: 991px) {
+  .wf-mobile-toggle {
+    display: block;
+  }
+
+  /* Menú móvil: oculto por defecto, solo visible al activar .wf-nav-abierto vía JS.
+     d-lg-none de Bootstrap solo controla el breakpoint, no el estado abierto/cerrado. */
+  nav.wf-nav-menu.d-lg-none {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    background-color: var(--wf-blanco);
+    box-shadow: 0 8px 20px rgba(15, 31, 53, 0.1);
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+  }
+
+  nav.wf-nav-menu.d-lg-none.wf-nav-abierto {
+    max-height: 400px;
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================================
+   BLOQUE 6 — SECCIÓN 1: HERO
+   Layout split heredado de Arsha (texto/CTA + imagen), colores propios.
+   ========================================================================= */
+.wf-hero {
+  padding-top: 160px;
+  padding-bottom: 100px;
+  background: linear-gradient(180deg, rgba(30, 58, 138, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.wf-hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.wf-hero .wf-subtitulo {
+  font-size: 1.15rem;
+  color: var(--wf-gris-medio);
+  margin-bottom: 30px;
+  max-width: 520px;
+}
+
+/* Contenedor de imagen del hero — placeholder con gradiente de marca */
+.wf-hero-img-wrap {
+  border-radius: var(--wf-radio-borde);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--wf-azul-rey) 0%, var(--wf-turquesa-oscuro) 100%);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: wf-flotar 4s ease-in-out infinite;
+}
+
+/* Animación flotante suave, heredada del comportamiento del hero de Arsha */
+@keyframes wf-flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@media (max-width: 991px) {
+  .wf-hero { padding-top: 130px; }
+  .wf-hero h1 { font-size: 2.2rem; }
+  .wf-hero-img-wrap { margin-bottom: 30px; }
+}
+
+
+/* =========================================================================
+   BLOQUE 7 — SECCIÓN 2: INDICADORES DE CONFIANZA
+   Patrón "Clients bar" de Arsha, adaptado a iconos+cifra.
+   ========================================================================= */
+.wf-indicador {
+  text-align: center;
+  padding: 20px;
+}
+
+.wf-indicador i {
+  font-size: 2.2rem;
+  color: var(--wf-turquesa-oscuro);
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.wf-indicador strong {
+  display: block;
+  font-family: var(--wf-font-titulos);
+  font-size: 1.1rem;
+  color: var(--wf-azul-marino);
+  margin-bottom: 4px;
+}
+
+.wf-indicador span {
+  font-size: 0.9rem;
+  color: var(--wf-gris-medio);
+}
+
+
+/* =========================================================================
+   BLOQUE 8 — SECCIÓN 3: PROBLEMA
+   Bloque centrado, ancho reducido, tono introspectivo.
+   ========================================================================= */
+.wf-problema {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.wf-problema i {
+  font-size: 2.5rem;
+  color: var(--wf-gris-medio);
+  margin-bottom: 20px;
+}
+
+.wf-problema p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+
+/* =========================================================================
+   BLOQUE 9 — SECCIÓN 4: SOLUCIÓN
+   Patrón split "Why Us" de Arsha.
+   ========================================================================= */
+.wf-solucion-img {
+  border-radius: var(--wf-radio-borde);
+  background: linear-gradient(135deg, var(--wf-turquesa-claro) 0%, var(--wf-azul-medio) 100%);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wf-solucion-texto h3 {
+  font-size: 1.8rem;
+  margin-bottom: 18px;
+}
+
+
+/* =========================================================================
+   BLOQUE 10 — SECCIÓN 5: EXCLUSIVIDAD SECTORIAL (sección clave)
+   Fondo oscuro de énfasis + tarjetas numeradas (patrón icon-box de Arsha).
+   ========================================================================= */
+.wf-exclusividad-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--wf-radio-borde);
+  padding: 36px 28px;
+  height: 100%;
+  transition: var(--wf-transicion);
+}
+
+.wf-exclusividad-card:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-5px);
+}
+
+.wf-exclusividad-numero {
+  font-family: var(--wf-font-titulos);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--wf-turquesa-claro);
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.wf-exclusividad-card h4 {
+  color: var(--wf-blanco);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.wf-exclusividad-card p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+}
+
+
+/* =========================================================================
+   BLOQUE 11 — SECCIÓN 6: BENEFICIOS TANGIBLES
+   Patrón "Services" de Arsha (grid de 4 icon-box).
+   ========================================================================= */
+.wf-beneficio-card {
+  background-color: var(--wf-blanco);
+  border-radius: var(--wf-radio-borde);
+  padding: 32px 24px;
+  height: 100%;
+  box-shadow: var(--wf-sombra-card);
+  transition: var(--wf-transicion);
+  text-align: center;
+}
+
+.wf-beneficio-card:hover {
+  box-shadow: var(--wf-sombra-suave);
+  transform: translateY(-5px);
+}
+
+.wf-beneficio-icono {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: rgba(14, 165, 168, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px auto;
+}
+
+.wf-beneficio-icono i {
+  font-size: 1.8rem;
+  color: var(--wf-turquesa-oscuro);
+}
+
+.wf-beneficio-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.wf-beneficio-card p {
+  font-size: 0.92rem;
+}
+
+
+/* =========================================================================
+   BLOQUE 12 — SECCIÓN 7: PRUEBA SOCIAL (TESTIMONIOS)
+   Patrón "Team" de Arsha adaptado a testimonios.
+   ========================================================================= */
+.wf-testimonio-card {
+  background-color: var(--wf-blanco);
+  border-radius: var(--wf-radio-borde);
+  padding: 30px;
+  box-shadow: var(--wf-sombra-card);
+  height: 100%;
+}
+
+.wf-testimonio-foto {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wf-azul-rey), var(--wf-turquesa-oscuro));
+  margin-bottom: 16px;
+}
+
+.wf-testimonio-card p.wf-cita {
+  font-style: italic;
+  color: var(--wf-azul-marino);
+  margin-bottom: 16px;
+}
+
+.wf-testimonio-nombre {
+  font-family: var(--wf-font-titulos);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--wf-azul-marino);
+}
+
+.wf-testimonio-detalle {
+  font-size: 0.85rem;
+  color: var(--wf-gris-medio);
+}
+
+/* Estado placeholder mientras no hay testimonios reales */
+.wf-testimonio-pendiente {
+  border: 2px dashed var(--wf-gris-borde);
+  background-color: var(--wf-gris-claro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--wf-gris-medio);
+  font-size: 0.9rem;
+  padding: 40px 20px;
+}
+
+
+/* =========================================================================
+   BLOQUE 13 — SECCIÓN 8: COMPARATIVA
+   ========================================================================= */
+.wf-comparativa {
+  border-radius: var(--wf-radio-borde);
+  overflow: hidden;
+  box-shadow: var(--wf-sombra-card);
+}
+
+.wf-comparativa table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.wf-comparativa th {
+  font-family: var(--wf-font-titulos);
+  font-size: 1.05rem;
+  padding: 20px;
+  text-align: left;
+}
+
+.wf-comparativa th.wf-col-tradicional {
+  background-color: var(--wf-gris-claro);
+  color: var(--wf-gris-medio);
+}
+
+.wf-comparativa th.wf-col-workafolio {
+  background-color: rgba(14, 165, 168, 0.12);
+  color: var(--wf-azul-marino);
+}
+
+.wf-comparativa td {
+  padding: 16px 20px;
+  border-top: 1px solid var(--wf-gris-borde);
+  font-size: 0.95rem;
+}
+
+.wf-comparativa td.wf-col-tradicional {
+  color: var(--wf-gris-medio);
+}
+
+.wf-comparativa td.wf-col-workafolio {
+  background-color: rgba(14, 165, 168, 0.05);
+  color: var(--wf-azul-marino);
+  font-weight: 500;
+}
+
+.wf-comparativa i.bi-check-circle-fill {
+  color: var(--wf-turquesa-oscuro);
+  margin-right: 8px;
+}
+
+.wf-comparativa i.bi-x-circle {
+  color: #CBD5E1;
+  margin-right: 8px;
+}
+
+
+/* =========================================================================
+   BLOQUE 14 — SECCIÓN 9: GARANTÍA / PROTECCIÓN
+   ========================================================================= */
+.wf-garantia {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 50px 30px;
+  background-color: var(--wf-blanco);
+  border-top: 3px solid var(--wf-turquesa-oscuro);
+  border-radius: var(--wf-radio-borde);
+  box-shadow: var(--wf-sombra-card);
+}
+
+.wf-garantia i {
+  font-size: 3rem;
+  color: var(--wf-turquesa-oscuro);
+  margin-bottom: 20px;
+}
+
+
+/* =========================================================================
+   BLOQUE 15 — FORMULARIOS (10a registro / 10b contacto general)
+   ========================================================================= */
+.wf-form-wrap {
+  background-color: var(--wf-blanco);
+  border-radius: var(--wf-radio-borde);
+  padding: 40px;
+  box-shadow: var(--wf-sombra-card);
+}
+
+.wf-form-wrap.wf-form-ligero {
+  background-color: var(--wf-gris-claro);
+  box-shadow: none;
+  padding: 32px;
+}
+
+.wf-form-group {
+  margin-bottom: 20px;
+}
+
+.wf-form-group label {
+  display: block;
+  font-family: var(--wf-font-titulos);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--wf-azul-marino);
+  margin-bottom: 6px;
+}
+
+.wf-form-group .wf-opcional {
+  font-weight: 400;
+  color: var(--wf-gris-medio);
+  font-size: 0.82rem;
+}
+
+.wf-form-group input,
+.wf-form-group select,
+.wf-form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--wf-gris-borde);
+  border-radius: var(--wf-radio-borde-input);
+  font-family: var(--wf-font-cuerpo);
+  font-size: 0.95rem;
+  color: var(--wf-azul-marino);
+  background-color: var(--wf-blanco);
+  transition: var(--wf-transicion);
+}
+
+.wf-form-group input:focus,
+.wf-form-group select:focus,
+.wf-form-group textarea:focus {
+  border-color: var(--wf-azul-medio);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Estado de error, activado por JS al validar */
+.wf-form-group.wf-error input,
+.wf-form-group.wf-error select,
+.wf-form-group.wf-error textarea {
+  border-color: #DC2626;
+}
+
+.wf-form-group .wf-mensaje-error {
+  display: none;
+  color: #DC2626;
+  font-size: 0.82rem;
+  margin-top: 5px;
+}
+
+.wf-form-group.wf-error .wf-mensaje-error {
+  display: block;
+}
+
+.wf-form-mensaje-confirmacion {
+  display: none;
+  background-color: rgba(14, 165, 168, 0.1);
+  border: 1px solid var(--wf-turquesa-oscuro);
+  color: var(--wf-azul-marino);
+  border-radius: var(--wf-radio-borde-input);
+  padding: 18px 20px;
+  margin-top: 20px;
+  font-size: 0.95rem;
+}
+
+.wf-form-mensaje-confirmacion.wf-visible {
+  display: block;
+}
+
+.wf-form-mensaje-confirmacion i {
+  color: var(--wf-turquesa-oscuro);
+  margin-right: 8px;
+}
+
+
+/* =========================================================================
+   BLOQUE 16 — SECCIÓN 11: CTA FINAL + CONTACTO POR CIUDAD
+   ========================================================================= */
+.wf-ciudad-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--wf-radio-borde);
+  padding: 28px 22px;
+  text-align: center;
+  height: 100%;
+  transition: var(--wf-transicion);
+}
+
+.wf-ciudad-card:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+}
+
+.wf-ciudad-card h4 {
+  color: var(--wf-blanco);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.wf-ciudad-card .wf-ciudad-responsable {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.wf-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #25D366;
+  color: var(--wf-blanco);
+  font-family: var(--wf-font-titulos);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 22px;
+  border-radius: 50px;
+  transition: var(--wf-transicion);
+}
+
+.wf-btn-whatsapp:hover {
+  background-color: #1EBE59;
+  color: var(--wf-blanco);
+}
+
+.wf-ciudad-card.wf-proximamente {
+  opacity: 0.6;
+}
+
+.wf-badge-proximamente {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--wf-blanco);
+  font-size: 0.78rem;
+  padding: 5px 14px;
+  border-radius: 50px;
+}
+
+
+/* =========================================================================
+   BLOQUE 17 — WHATSAPP FLOTANTE Y BOTÓN VOLVER ARRIBA
+   ========================================================================= */
+.wf-whatsapp-flotante {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 998;
+  animation: wf-pulso 3s ease-in-out infinite;
+}
+
+.wf-whatsapp-flotante i {
+  color: var(--wf-blanco);
+  font-size: 1.8rem;
+}
+
+@keyframes wf-pulso {
+  0%, 100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 0 0 0 rgba(37, 211, 102, 0.5); }
+  50% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), 0 0 0 12px rgba(37, 211, 102, 0); }
+}
+
+.wf-volver-arriba {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 46px;
+  height: 46px;
+  background-color: var(--wf-turquesa-oscuro);
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--wf-sombra-suave);
+  z-index: 998;
+  transition: var(--wf-transicion);
+}
+
+.wf-volver-arriba.wf-visible {
+  display: flex;
+}
+
+.wf-volver-arriba i {
+  color: var(--wf-blanco);
+  font-size: 1.4rem;
+}
+
+.wf-volver-arriba:hover {
+  background-color: var(--wf-azul-medio);
+}
+
+
+/* =========================================================================
+   BLOQUE 18 — FOOTER
+   ========================================================================= */
+.wf-footer {
+  background-color: var(--wf-azul-marino);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 60px 0 20px 0;
+}
+
+.wf-footer h3,
+.wf-footer h4 {
+  color: var(--wf-blanco);
+}
+
+.wf-footer a {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.wf-footer a:hover {
+  color: var(--wf-turquesa-claro);
+}
+
+.wf-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 40px;
+  padding-top: 20px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.wf-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  margin-right: 8px;
+  transition: var(--wf-transicion);
+}
+
+.wf-footer-social a:hover {
+  background-color: var(--wf-turquesa-oscuro);
+}
+
+
+/* =========================================================================
+   BLOQUE 19 — RESPONSIVE: AJUSTES POR BREAKPOINT
+   Referencia: 320 / 375 / 425 / 576 / 768 / 992 / 1200 / 1400 px
+   ========================================================================= */
+@media (max-width: 1200px) {
+  .wf-hero h1 { font-size: 2.6rem; }
+}
+
+@media (max-width: 992px) {
+  .wf-section { padding: var(--wf-padding-seccion-tablet) 0; }
+  .wf-section-titulo h2 { font-size: 1.9rem; }
+}
+
+@media (max-width: 768px) {
+  .wf-section { padding: var(--wf-padding-seccion-movil) 0; }
+  .wf-hero h1 { font-size: 2rem; }
+  .wf-comparativa { overflow-x: auto; }
+  .wf-comparativa table { min-width: 500px; }
+}
+
+@media (max-width: 576px) {
+  .wf-form-wrap { padding: 24px; }
+  .wf-whatsapp-flotante,
+  .wf-volver-arriba { width: 52px; height: 52px; }
+}
